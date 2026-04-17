@@ -38,35 +38,34 @@
   }
 
   /* ── VIEWS ── */
-  #view-home,
-  #view-app {
-    position: fixed;
-    inset: 0;
-    transition: opacity 0.32s ease, transform 0.32s ease;
-  }
-
-  /* Home view */
   #view-home {
-    overflow-y: auto;
+    display: block;
+    min-height: 100%;
+    transition: opacity 0.32s ease, transform 0.32s ease;
     opacity: 1;
     transform: translateY(0);
-    z-index: 10;
   }
 
   #view-home.hidden {
     opacity: 0;
     transform: translateY(-18px);
     pointer-events: none;
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
   }
 
   /* App view */
   #view-app {
+    position: fixed;
+    inset: 0;
     display: flex;
     flex-direction: column;
     opacity: 0;
     transform: translateY(20px);
     pointer-events: none;
     z-index: 20;
+    transition: opacity 0.32s ease, transform 0.32s ease;
   }
 
   #view-app.visible {
@@ -76,7 +75,7 @@
   }
 
   /* ── DOT-GRID BG ── */
-  #view-home::before {
+  body::before {
     content: '';
     position: fixed;
     inset: 0;
